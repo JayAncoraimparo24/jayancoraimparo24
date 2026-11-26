@@ -12,7 +12,7 @@ export const experience = [
     //   'Nov 12: Created a company T-shirt uniform design for 2027.',
     //   'Nov 13: Polished the T-shirt uniform design and continued improving the overall design materials for the company.',
     responsibilities: [
-      'Designed the UI/UX, system layouts, and user flows for a proposed Peso WiFi Management System for Barangay Aurora, Quezon Province, making the system easy to use and navigate.',
+      'Designed the UI/UX, system layouts, and user flows for a proposed PESO WiFi Management System for Barangay Aurora, Quezon Province, making the system easy to use and navigate.',
       'Designed company souvenirs (calendars, shirts, and mugs) and user manuals for MHIPCOR, Genesis, and GECAR.',
       'Installed, configured, and maintained network infrastructure (cabling, wiring, and network devices), improving connectivity across departments.',
       'Monitored and maintained office computers, network equipment, and mobile devices; troubleshot and repaired printers and scanners to keep daily operations running smoothly.',
