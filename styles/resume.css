@@ -100,13 +100,9 @@
   white-space: nowrap;
 }
 
+/* the whole title shows, the cards are stacked so a long one only makes its own card taller */
 .project-card__title {
-  display: -webkit-box;
-  overflow: hidden;
   font-size: var(--text-lg);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
 }
 
 .project-card__meta {
@@ -137,5 +133,18 @@
 
   .project-card__cover {
     aspect-ratio: 4 / 3;
+  }
+}
+
+/* phone: the title gets the whole card width, and View Project moves under the points,
+   like View Details in Work Experience. the head wrapper steps aside (display: contents) */
+@media (max-width: 40rem) {
+  .project-card__head {
+    display: contents;
+  }
+
+  .project-card__head .btn {
+    order: 1;
+    justify-self: start;
   }
 }
