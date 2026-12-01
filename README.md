@@ -1,6 +1,6 @@
 # Vheejay Delacruz Sugay – Portfolio
 
-My personal portfolio website. Live site: https://jayancoraimparo24.github.io/vheejay-portfolioancoraimparo24/
+My personal portfolio website. Live site: https://jayancoraimparo24.github.io/jayancoraimparo24/
 
 It is plain HTML, CSS and JavaScript (ES modules). No build step, no dependencies, no framework.
 
