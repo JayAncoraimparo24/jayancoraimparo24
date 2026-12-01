@@ -30,16 +30,17 @@ function contactRow({ iconName, label, value, href, external = false, onOpen }) 
 function createContactList() {
   const { github } = profile;
   return el('ul', { class: 'contact__list' }, [
+    // the resume first, it is what an employer looks for first. only when a resume file is set.
+    // a click shows it in a popup, with a download button
+    profile.resume?.url
+      ? contactRow({ iconName: 'file', label: 'Resume', value: 'View or download', href: siteUrl(profile.resume.url), onOpen: openResume })
+      : null,
     contactRow({ iconName: 'mail', label: 'Email', value: profile.email, href: `mailto:${profile.email}` }),
     contactRow({ iconName: 'phone', label: 'Phone', value: profile.phone, href: `tel:${profile.phoneHref}` }),
     contactRow({ iconName: 'linkedin', label: 'LinkedIn', value: profile.linkedin.label, href: profile.linkedin.url, external: true }),
     // only when a real GitHub address is set in data/profile.js
     github.url
       ? contactRow({ iconName: 'github', label: 'GitHub', value: github.label ?? github.url, href: github.url, external: true })
-      : null,
-    // only when a resume file is set. a click shows it in a popup, with a download button
-    profile.resume?.url
-      ? contactRow({ iconName: 'file', label: 'Resume', value: 'View or download', href: siteUrl(profile.resume.url), onOpen: openResume })
       : null,
   ]);
 }

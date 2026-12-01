@@ -56,17 +56,7 @@
   box-shadow: var(--glass-shadow), 0 0 0 1px var(--glass-line);
 }
 
-/* buttons */
-/* the gradient starts at the border edge, so it doesn't repeat inside the border and leave a line */
-.btn--primary {
-  background: linear-gradient(135deg, #22d3ee, var(--color-primary) 60%, #0891b2);
-  background-origin: border-box;
-}
-
-.btn--primary:hover {
-  background: linear-gradient(135deg, #67e8f9, #22d3ee 60%, var(--color-primary));
-  background-origin: border-box;
-}
+/* buttons: the main one is a plain solid cyan (buttons.css), no gradient */
 
 /* one clean edge line. before it was a white border + a ring + a highlight stacked */
 .btn--secondary {
@@ -100,13 +90,7 @@
   border-color: var(--color-primary);
 }
 
-/* open tab: the gradient starts at the border edge so no line shows */
-.tabs__tab[aria-selected='true'] {
-  color: var(--color-deep);
-  background: linear-gradient(135deg, #67e8f9, var(--color-primary));
-  background-origin: border-box;
-  border-color: transparent;
-}
+/* the open tab is a plain solid cyan too (tabs.css) */
 
 /* contact (dark) */
 .contact__icon {
