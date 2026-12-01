@@ -2,7 +2,7 @@ export const experience = [
   {
     company: 'MHIPCOR',
     location: 'Quezon City, Philippines',
-    position: 'UI/UX Designer',
+    position: 'IT Staff',
     period: 'October 23, 2026 – Present',
     note: null,
     // Left empty on purpose for now. These lines were taken out and can be put back when you want them shown:
@@ -13,9 +13,9 @@ export const experience = [
     //   'Nov 13: Polished the T-shirt uniform design and continued improving the overall design materials for the company.',
     responsibilities: [
       'Designed the UI/UX, system layouts, and user flows for a proposed PESO WiFi Management System for Barangay Aurora, Quezon Province, making the system easy to use and navigate.',
-      'Designed company souvenirs (calendars, shirts, and mugs) and user manuals for MHIPCOR, Genesis, and GECAR.',
+      'Designed calendars, mugs, logos and employee uniforms for MHIPCOR, Genesis, and GECAR. Created 20 user manuals for MHIPCOR products.',
       'Installed, configured, and maintained network infrastructure (cabling, wiring, and network devices), improving connectivity across departments.',
-      'Monitored and maintained office computers, network equipment, and mobile devices; troubleshot and repaired printers and scanners to keep daily operations running smoothly.',
+      'Monitored and maintained office computers, network equipment, and mobile devices, and troubleshot and repaired printers and scanners, ensuring smooth daily operations.',
       "Promoted and sold the company's tools and industrial products to international clients.",
     ],
   },

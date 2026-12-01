@@ -43,7 +43,9 @@
 }
 
 .gallery-preview__more {
-  font-size: var(--text-lg);
+  padding: 0 var(--space-2);
+  font-size: var(--text-sm);
+  text-align: center;
 }
 
 .gallery-preview__item img {
@@ -51,4 +53,26 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* phones: three pictures a row and the "+N more" button under them, nothing hidden at the side to swipe for */
+@media (max-width: 40rem) {
+  .gallery-preview__row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding-bottom: 0;
+    overflow: visible;
+  }
+
+  .gallery-preview__item {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .gallery-preview__more {
+    grid-column: 1 / -1;
+    height: 2.75rem;
+    aspect-ratio: auto;
+  }
 }

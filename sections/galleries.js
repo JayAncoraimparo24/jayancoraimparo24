@@ -36,7 +36,9 @@ function createGallery(items, label, description, figma = []) {
   }));
   const open = (start, trigger) => openLightbox(viewerItems, start, trigger);
 
-  const previews = pictures.slice(0, PREVIEW_COUNT).map(({ thumb, caption }, index) =>
+  // one left-over picture is shown too, a "+1" tile would take the same room
+  const shown = pictures.length - PREVIEW_COUNT <= 1 ? pictures.length : PREVIEW_COUNT;
+  const previews = pictures.slice(0, shown).map(({ thumb, caption }, index) =>
     el(
       'button',
       {
@@ -50,8 +52,8 @@ function createGallery(items, label, description, figma = []) {
     ),
   );
 
-  // +7 opens the viewer at the first picture not shown
-  const hidden = pictures.length - PREVIEW_COUNT;
+  // "+7 more" opens the viewer at the first picture not shown
+  const hidden = pictures.length - shown;
   if (hidden > 0) {
     previews.push(
       el(
@@ -60,9 +62,9 @@ function createGallery(items, label, description, figma = []) {
           class: 'gallery-preview__item gallery-preview__more',
           type: 'button',
           'aria-label': `Open the other ${hidden} pictures`,
-          on: { click: (event) => open(PREVIEW_COUNT, event.currentTarget) },
+          on: { click: (event) => open(shown, event.currentTarget) },
         },
-        `+${hidden}`,
+        `+${hidden} more`,
       ),
     );
   }
