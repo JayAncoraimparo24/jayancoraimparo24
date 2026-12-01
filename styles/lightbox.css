@@ -142,6 +142,10 @@
   margin-top: -1.5rem;
 }
 
+.lightbox__next .icon-file {
+  transform: scaleX(-1);
+}
+
 .lightbox__prev {
   left: var(--space-4);
 }

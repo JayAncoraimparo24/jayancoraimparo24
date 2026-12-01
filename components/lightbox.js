@@ -43,7 +43,7 @@ export function initLightbox() {
   const counter = el('span', { class: 'lightbox__counter', 'aria-live': 'polite' });
   const closeButton = el('button', { class: 'lightbox__btn lightbox__close', type: 'button', 'aria-label': 'Close', title: 'Close (Esc)' }, icon('close', 24));
   const prevButton = el('button', { class: 'lightbox__btn lightbox__prev', type: 'button', 'aria-label': 'Previous picture' }, icon('back', 24));
-  const nextButton = el('button', { class: 'lightbox__btn lightbox__next', type: 'button', 'aria-label': 'Next picture' }, icon('arrow', 24));
+  const nextButton = el('button', { class: 'lightbox__btn lightbox__next', type: 'button', 'aria-label': 'Next picture' }, icon('back', 24)); // same arrow as Previous, turned around in CSS
   const figure = el('figure', { class: 'lightbox__figure' }, image, video, caption);
   const backdrop = el('div', { class: 'lightbox__backdrop' });
   const overlay = el(

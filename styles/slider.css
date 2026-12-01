@@ -55,8 +55,8 @@
 .slider__btn {
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   color: var(--color-navy);
   cursor: pointer;
   background: var(--glass-bg, var(--color-white));
@@ -64,18 +64,17 @@
   border-radius: 50%;
   transition:
     background-color var(--transition),
-    border-color var(--transition),
-    transform 300ms var(--ease-spring, ease);
+    border-color var(--transition);
+}
+
+/* the next button uses the same arrow, turned around */
+.slider__btn--next .icon-file {
+  transform: scaleX(-1);
 }
 
 .slider__btn:hover {
   background: var(--color-cyan-50);
   border-color: var(--color-primary);
-  transform: scale(1.08);
-}
-
-.slider__btn:active {
-  transform: scale(0.94);
 }
 
 .slider__count {

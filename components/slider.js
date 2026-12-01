@@ -71,8 +71,18 @@ export function createSlider(items, label, { thumbs = false, start = 0 } = {}) {
     true,
   );
 
-  const step = (iconName, text, change) =>
-    el('button', { class: 'slider__btn', type: 'button', 'aria-label': text, on: { click: () => show(index + change) } }, icon(iconName, 18));
+  // one arrow icon for both buttons, the next one is turned around in CSS, so the two always match
+  const step = (text, change) =>
+    el(
+      'button',
+      {
+        class: change > 0 ? 'slider__btn slider__btn--next' : 'slider__btn',
+        type: 'button',
+        'aria-label': text,
+        on: { click: () => show(index + change) },
+      },
+      icon('back', 20),
+    );
 
   const slider = el(
     'div',
@@ -90,7 +100,7 @@ export function createSlider(items, label, { thumbs = false, start = 0 } = {}) {
     },
     stage,
     // one picture needs no buttons
-    slides.length > 1 ? el('div', { class: 'slider__bar' }, step('back', 'Previous picture', -1), count, step('arrow', 'Next picture', 1)) : null,
+    slides.length > 1 ? el('div', { class: 'slider__bar' }, step('Previous picture', -1), count, step('Next picture', 1)) : null,
     picker?.node,
   );
 
