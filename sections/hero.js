@@ -1,42 +1,24 @@
 import { el } from '../js/dom.js';
 import { profile } from '../data/profile.js';
 import { icon } from '../components/icons.js';
-import { createFlipCard } from '../components/flipCard.js';
-import { openResume } from '../components/resumeDialog.js';
+import { startPortraitFade } from '../components/portraitFade.js';
 import { siteUrl } from '../js/config.js';
 
-// pill link with an icon (View My Work, Message, Resume, GitHub, LinkedIn)
-// with onOpen a plain click runs that, the link is still there for a new tab
-function linkButton({ label, href, iconName, variant = 'secondary', external = false, onOpen }) {
-  const props = { class: `btn btn--${variant} btn--small`, href };
-  if (external) Object.assign(props, { target: '_blank', rel: 'noopener noreferrer' });
-  if (onOpen) {
-    props.on = {
-      click: (event) => {
-        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
-        event.preventDefault();
-        onOpen(event.currentTarget);
-      },
-    };
-  }
-  return el('a', props, icon(iconName, 16), label);
-}
-
+// only the two main actions. email, LinkedIn, GitHub and the resume are in Let's Connect
 function createLinks() {
   const links = [
-    { label: 'View My Work', href: '#projects', iconName: 'folder', variant: 'primary' },
-    // message goes to the contact form (mailto does nothing without a mail app)
-    profile.email && { label: 'Message', href: '#contact', iconName: 'mail' },
-    // resume opens in a popup, the link goes to the PDF in a new tab
-    profile.resume?.url && { label: 'Resume', href: siteUrl(profile.resume.url), iconName: 'file', onOpen: openResume },
-    profile.github?.url && { label: 'GitHub', href: profile.github.url, iconName: 'github', external: true },
-    profile.linkedin?.url && { label: 'LinkedIn', href: profile.linkedin.url, iconName: 'linkedin', external: true },
-  ].filter(Boolean);
-
-  return el('div', { class: 'hero__links' }, links.map(linkButton));
+    { label: 'View Projects', href: '#projects', iconName: 'folder', variant: 'primary' },
+    { label: 'Contact Me', href: '#contact', iconName: 'mail', variant: 'secondary' },
+  ];
+  return el(
+    'div',
+    { class: 'hero__links' },
+    links.map(({ label, href, iconName, variant }) => el('a', { class: `btn btn--${variant}`, href }, icon(iconName, 16), label)),
+  );
 }
 
-// portrait: tap to flip (toga and barong). Enlarge opens the one that is showing in the full-screen viewer, the arrows go to the other
+// portrait: the photos sit on top of each other and slowly fade into one another (portraitFade.js)
+// a click opens the photo that is showing in the picture viewer, and its arrows go to the other one
 function createPortrait() {
   if (!profile.photo) {
     return el('div', { class: 'hero__photo' }, el('span', { class: 'hero__initials', text: profile.initials }));
@@ -47,46 +29,33 @@ function createPortrait() {
     profile.photoBack ? { src: profile.photoBack.src, alt: profile.photoBack.alt, caption: profile.photoBack.caption } : null,
   ].filter(Boolean);
 
-  const face = ({ src, alt }, modifier = '') =>
-    el('div', { class: `hero__photo ${modifier}`.trim() }, el('img', { class: 'hero__img', src: siteUrl(src), alt, loading: modifier ? 'lazy' : null }));
-
-  // hidden links, one per picture, the viewer reads them (and the caption)
-  const viewerLinks = pictures.map(({ src, alt, caption }) =>
+  // each photo is a link to its full size, the viewer takes over the click. the figcaption is the viewer's caption
+  const items = pictures.map(({ src, alt, caption }, index) =>
     el(
       'figure',
-      { class: 'portrait__viewer', hidden: true },
-      el('a', { class: 'media__link', href: siteUrl(src), target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Open larger: ${caption}` }, el('img', { alt })),
-      el('figcaption', { text: caption }),
+      { class: index === 0 ? 'portrait__item is-current' : 'portrait__item' },
+      el(
+        'a',
+        { class: 'media__link portrait__link', href: siteUrl(src), target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Open larger: ${caption}` },
+        el('div', { class: 'hero__photo' }, el('img', { class: 'hero__img', src: siteUrl(src), alt, decoding: 'async' })),
+      ),
+      el('figcaption', { hidden: true, text: caption }),
     ),
   );
 
-  const card =
-    pictures.length > 1
-      ? createFlipCard({
-          front: face(pictures[0]),
-          back: face(pictures[1], 'hero__photo--back'),
-          label: 'Turn the photo over to see the other one',
-          hint: 'Tap to flip',
-        })
-      : face(pictures[0]);
+  const stack = el('div', { class: 'portrait__stack' }, items);
+  startPortraitFade(stack);
+  return el('div', { class: 'portrait' }, stack);
+}
 
-  const enlarge = el(
-    'button',
-    {
-      class: 'portrait__enlarge',
-      type: 'button',
-      'aria-label': 'Enlarge the photo',
-      on: {
-        click: () => {
-          const flipped = card.classList.contains('is-flipped');
-          viewerLinks[flipped ? 1 : 0].querySelector('a').click();
-        },
-      },
-    },
-    'Enlarge',
-  );
-
-  return el('div', { class: 'portrait' }, card, enlarge, viewerLinks);
+// the role and the place side by side, each only when it is set in data/profile.js. nothing at all when neither is set
+// (my verse is in About Me)
+function createMeta() {
+  const parts = [
+    profile.roles?.length ? el('p', { class: 'hero__roles', text: profile.roles.join(' | ') }) : null,
+    profile.location ? el('p', { class: 'hero__location' }, icon('pin', 16), el('span', { text: profile.location })) : null,
+  ].filter(Boolean);
+  return parts.length ? el('div', { class: 'hero__meta' }, parts) : null;
 }
 
 export function createHero() {
@@ -102,16 +71,7 @@ export function createHero() {
         { class: 'hero__content' },
         profile.status ? el('p', { class: 'hero__status', text: profile.status }) : null,
         el('h1', { class: 'hero__title', id: 'hero-title', text: profile.name }),
-        el('p', { class: 'hero__roles', text: profile.roles.join(' | ') }),
-        el('p', { class: 'hero__location' }, icon('pin', 16), el('span', { text: profile.location })),
-        profile.verse
-          ? el(
-              'p',
-              { class: 'hero__verse' },
-              el('q', { text: profile.verse.text }),
-              el('cite', { text: profile.verse.reference }),
-            )
-          : null,
+        createMeta(),
         createLinks(),
       ),
     ),

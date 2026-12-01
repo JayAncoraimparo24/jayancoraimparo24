@@ -1,14 +1,7 @@
-/* work gallery preview row */
+/* work gallery: a short description and a row of small pictures */
 .gallery-preview {
   display: grid;
   gap: var(--space-3);
-}
-
-.gallery-preview__head {
-  display: flex;
-  gap: var(--space-3);
-  align-items: center;
-  justify-content: space-between;
 }
 
 .gallery-preview__count {
@@ -38,18 +31,19 @@
   overflow: hidden;
   font-weight: 700;
   color: var(--color-primary-dark);
-  cursor: pointer;
+  cursor: zoom-in;
   background: var(--color-cyan-50);
   border: 1px solid var(--color-border);
   border-radius: 14px;
-  transition:
-    border-color var(--transition),
-    transform 300ms var(--ease-spring, ease);
+  transition: border-color var(--transition);
 }
 
 .gallery-preview__item:hover {
   border-color: var(--color-primary);
-  transform: translateY(-2px);
+}
+
+.gallery-preview__more {
+  font-size: var(--text-lg);
 }
 
 .gallery-preview__item img {

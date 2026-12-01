@@ -8,39 +8,14 @@ html {
   scroll-behavior: smooth;
 }
 
-/* contact icons lift a little on hover (no tilt, no bounce) */
+/* contact icons: a quiet color change on hover, no movement */
 .contact__icon {
-  position: relative;
   background: rgb(255 255 255 / 6%);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%);
-  transition:
-    background var(--transition),
-    color var(--transition),
-    box-shadow var(--transition),
-    transform 260ms var(--ease-out);
 }
 
-.contact__icon .icon-file {
-  transition: transform 260ms var(--ease-out);
-}
-
-.contact__row:hover .contact__icon {
-  color: var(--color-deep);
-  background: linear-gradient(135deg, #67e8f9, var(--color-primary));
-  box-shadow: 0 6px 16px rgb(6 182 212 / 40%);
-  transform: translateY(-2px) scale(1.05);
-}
-
-.contact__row:hover .contact__icon .icon-file {
-  transform: scale(1.08);
-}
-/* the icon moves a little on hover */
 .btn {
   position: relative;
-}
-
-.btn .icon-file {
-  transition: transform 240ms var(--ease-out);
 }
 
 /* reveal is an animation, not a transition, so the hover lift keeps its own timing */
@@ -105,15 +80,6 @@ html {
     opacity: 0;
     transform: scale(1.04);
   }
-}
-
-/* gallery pictures zoom a little */
-.media__img {
-  transition: transform 700ms var(--ease-out);
-}
-
-.media:hover .media__img {
-  transform: scale(1.05);
 }
 
 /* navbar underline grows from the center */

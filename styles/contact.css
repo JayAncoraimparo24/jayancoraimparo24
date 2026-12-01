@@ -4,6 +4,18 @@
   gap: var(--space-6);
 }
 
+/* the two groups: contact details, and the message form */
+.contact__group {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.contact__heading {
+  font-size: var(--text-lg);
+  color: var(--color-on-dark);
+}
+
 .contact__list {
   display: grid;
   gap: var(--space-4);
@@ -174,6 +186,9 @@
 
 /* bigger tap target */
 .site-footer__top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   padding: 0.5rem 1rem;
   font-weight: 600;
   color: var(--color-primary);
@@ -188,7 +203,6 @@
 .site-footer__top:hover {
   color: var(--color-deep);
   background: var(--color-primary);
-  transform: translateY(-2px);
 }
 
 /* the edit toolbar covers the footer, so leave room */

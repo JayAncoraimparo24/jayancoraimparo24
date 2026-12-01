@@ -5,19 +5,15 @@
   gap: var(--space-2);
 }
 
+/* a tag is a label, not a button: small, grey, square-ish, no border and no hover, so nobody tries to click it.
+   buttons are the round ones with an edge */
 .tag {
-  padding: 0.25rem 0.75rem;
+  padding: 0.15rem 0.55rem;
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--color-text);
-  background: var(--color-cyan-50);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  transition: border-color var(--transition);
-}
-
-.tag:hover {
-  border-color: var(--color-primary);
+  background: rgb(100 116 139 / 14%);
+  border-radius: var(--radius-sm);
 }
 
 /* a skill tag with its logo in front (sections/skills.js) */
@@ -67,8 +63,6 @@
 
 /* the "+3 more" chip is a count, not a tool */
 .tag--more {
-  color: var(--color-primary-dark);
+  color: var(--color-muted);
   background: transparent;
-  border-style: dashed;
-  border-color: var(--color-primary);
 }

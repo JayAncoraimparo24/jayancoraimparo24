@@ -16,12 +16,12 @@ import { initScrollState } from './scrollState.js';
 import { finishSplash } from './splash.js';
 import { initLightbox } from '../components/lightbox.js';
 
-// resume-style page first, then the galleries
+// skills right under the hero, then the resume-style page, then the galleries
 const SECTION_FACTORIES = [
   createHero,
+  createSkills,
   createAbout,
   createEducation,
-  createSkills,
   createExperience,
   createProjects,
   createWorkGallery,

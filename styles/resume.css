@@ -90,6 +90,16 @@
   justify-content: space-between;
 }
 
+/* the button keeps "View Project" on one line, the title is what gives way */
+.project-card__head > div {
+  min-width: 0;
+}
+
+.project-card__head .btn {
+  flex: none;
+  white-space: nowrap;
+}
+
 .project-card__title {
   display: -webkit-box;
   overflow: hidden;

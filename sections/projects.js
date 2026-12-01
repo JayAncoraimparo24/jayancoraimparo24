@@ -54,10 +54,10 @@ function projectCard(project) {
           {
             class: 'btn btn--primary btn--small',
             href: projectUrl(project.id),
-            'aria-label': `View details: ${project.title}`,
+            'aria-label': `View project: ${project.title}`,
             on: { click: open },
           },
-          'View',
+          'View Project',
         ),
       ),
       project.achievement

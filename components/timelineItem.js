@@ -34,7 +34,7 @@ export function timelineItem(job) {
             'aria-label': `View details: ${job.company}`,
             on: { click: (event) => openJob(job, event.currentTarget) },
           },
-          'View',
+          'View Details',
         )
       : null;
 

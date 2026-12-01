@@ -154,7 +154,7 @@ export const projects = [
       'Work Gallery with tabs for UI/UX Design, Graphic Design, Photography, and IT Support, with a picture viewer and a video.',
       'Resume popup with a one-page preview and a PDF download.',
       'Light and dark theme, and a layout that fits phones and computers.',
-      'Portrait that flips to a second photo and can be enlarged.',
+      'Portrait that slowly fades between two photos, and opens in the picture viewer.',
       'Loading screen, scroll animations, a progress bar, and a menu that highlights the current section.',
       'Contact form that prepares the message and sends it through Gmail or the email app, or copies it.',
       'Popups, the picture viewer, and the menu can be used with the keyboard, and pictures have text descriptions.',

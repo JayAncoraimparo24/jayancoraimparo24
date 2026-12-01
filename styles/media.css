@@ -14,8 +14,6 @@
 
 .media:hover .media__box {
   border-color: var(--color-primary);
-  box-shadow: 5px 5px 0 var(--shadow-hard);
-  transform: translate(-2px, -2px);
 }
 
 .media__img {

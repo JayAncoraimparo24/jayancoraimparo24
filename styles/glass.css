@@ -8,8 +8,6 @@
   --glass-edge: rgb(255 255 255 / 85%); /* edge of the glass */
   --glass-line: rgb(14 116 144 / 14%); /* faint outer line */
   --btn-edge: rgb(14 116 144 / 26%); /* edge of a quiet button */
-  --btn-shadow: 0 6px 16px rgb(14 116 144 / 9%);
-  --btn-shadow-hover: 0 10px 24px rgb(6 182 212 / 22%);
   --glass-nav: rgb(255 255 255 / 90%);
   --glass-shadow: 0 6px 16px rgb(14 116 144 / 9%), inset 0 1px 0 rgb(255 255 255 / 90%);
   --glass-shadow-hover: 0 12px 28px rgb(6 182 212 / 22%), inset 0 1px 0 rgb(255 255 255 / 95%);
@@ -22,8 +20,6 @@
   --glass-edge: rgb(255 255 255 / 16%);
   --glass-line: rgb(255 255 255 / 8%);
   --btn-edge: rgb(255 255 255 / 20%);
-  --btn-shadow: 0 6px 16px rgb(0 0 0 / 32%);
-  --btn-shadow-hover: 0 10px 24px rgb(6 182 212 / 20%);
   --glass-nav: rgb(16 27 52 / 90%);
   --glass-shadow: 0 6px 16px rgb(0 0 0 / 32%), inset 0 1px 0 rgb(255 255 255 / 12%);
   --glass-shadow-hover: 0 12px 28px rgb(6 182 212 / 20%), inset 0 1px 0 rgb(255 255 255 / 18%);
@@ -32,8 +28,7 @@
 
 /* pause the loops while scrolling (scrollState.js adds .is-scrolling) */
 .is-scrolling .marquee__track,
-.is-scrolling .timeline__item::before,
-.is-scrolling .hero__title {
+.is-scrolling .timeline__item::before {
   animation-play-state: paused !important;
 }
 
@@ -54,18 +49,6 @@
   box-shadow: var(--glass-shadow), 0 0 0 1px var(--glass-line);
 }
 
-/* tags and chips */
-.tag {
-  background: rgb(6 182 212 / 9%);
-  border-color: rgb(6 182 212 / 30%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 50%);
-}
-
-.tag--more {
-  background: transparent;
-  border-color: var(--color-primary);
-}
-
 /* navbar: no live blur, it made scrolling heavy */
 .nav {
   background: var(--glass-nav);
@@ -78,14 +61,11 @@
 .btn--primary {
   background: linear-gradient(135deg, #22d3ee, var(--color-primary) 60%, #0891b2);
   background-origin: border-box;
-  box-shadow: 0 6px 18px rgb(6 182 212 / 30%);
 }
 
 .btn--primary:hover {
   background: linear-gradient(135deg, #67e8f9, #22d3ee 60%, var(--color-primary));
   background-origin: border-box;
-  box-shadow: 0 12px 28px var(--glass-glow);
-  transform: translateY(-2px);
 }
 
 /* one clean edge line. before it was a white border + a ring + a highlight stacked */
@@ -93,20 +73,16 @@
   color: var(--color-navy);
   background: var(--glass-bg-strong);
   border-color: var(--btn-edge);
-  box-shadow: var(--btn-shadow);
 }
 
 .btn--secondary:hover {
   color: var(--color-navy);
   background: var(--glass-bg-strong);
   border-color: var(--color-primary);
-  box-shadow: var(--btn-shadow-hover);
-  transform: translateY(-2px);
 }
 
 .btn:active {
   transform: scale(0.97);
-  box-shadow: none;
 }
 
 /* tabs and small links */
@@ -115,7 +91,6 @@
 .pager__link {
   background: var(--glass-bg-strong);
   border-color: var(--btn-edge);
-  box-shadow: var(--btn-shadow);
 }
 
 .tabs__tab:hover,
@@ -123,7 +98,6 @@
 .pager__link:hover {
   background: var(--glass-bg-strong);
   border-color: var(--color-primary);
-  box-shadow: var(--btn-shadow-hover);
 }
 
 /* open tab: the gradient starts at the border edge so no line shows */
@@ -132,7 +106,6 @@
   background: linear-gradient(135deg, #67e8f9, var(--color-primary));
   background-origin: border-box;
   border-color: transparent;
-  box-shadow: 0 10px 24px var(--glass-glow);
 }
 
 /* contact (dark) */

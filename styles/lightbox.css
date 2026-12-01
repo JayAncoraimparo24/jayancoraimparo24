@@ -5,13 +5,19 @@
 }
 
 .lightbox {
+  /* space taken by the buttons and the caption, the picture gets the rest */
+  --lightbox-chrome: 11rem;
+
   position: fixed;
   inset: 0;
   z-index: 90;
   display: grid;
   place-items: center;
+  padding: 4.5rem var(--space-4) 5.5rem;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom; /* left and right swipes turn the picture */
   opacity: 0;
-  transition: opacity 250ms ease;
+  transition: opacity 220ms ease;
 }
 
 .lightbox[hidden] {
@@ -25,6 +31,7 @@
 .lightbox__backdrop {
   position: absolute;
   inset: 0;
+  cursor: zoom-out;
   background: rgb(5 10 24 / 92%);
 }
 
@@ -33,22 +40,44 @@
   display: grid;
   gap: var(--space-3);
   justify-items: center;
-  max-width: min(94vw, 80rem);
-  transform: scale(0.95);
-  transition: transform 300ms var(--ease-out);
+  width: min(100%, 90rem);
+  /* the empty space around the picture belongs to the backdrop, so a click there closes the viewer */
+  pointer-events: none;
+  transform: scale(0.97);
+  transition: transform 260ms var(--ease-out);
+}
+
+.lightbox__figure > * {
+  pointer-events: auto;
 }
 
 .lightbox.is-open .lightbox__figure {
   transform: none;
 }
 
-.lightbox__img {
+/* the picture is scaled to fit, never stretched */
+.lightbox__img,
+.lightbox__video {
+  display: block;
+  width: auto;
   max-width: 100%;
-  max-height: 80vh;
+  height: auto;
+  max-height: calc(100dvh - var(--lightbox-chrome));
+  object-fit: contain;
   background: var(--color-deep);
   border-radius: var(--radius-md);
+}
+
+.lightbox__img[hidden],
+.lightbox__video[hidden] {
+  display: none;
+}
+
+.lightbox__img {
+  /* small pictures (like the calendar pages) are shown bigger, and still never stretched */
+  min-width: min(100%, 48rem);
   opacity: 0;
-  transition: opacity 250ms ease;
+  transition: opacity 220ms ease;
 }
 
 .lightbox__img.is-ready {
@@ -65,12 +94,16 @@
 
 .lightbox__counter {
   position: absolute;
-  top: var(--space-4);
+  top: var(--space-5);
   left: var(--space-5);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   letter-spacing: 0.06em;
   color: var(--color-muted-on-dark);
+}
+
+.lightbox__counter[hidden] {
+  display: none;
 }
 
 .lightbox__btn {
@@ -117,11 +150,21 @@
   right: var(--space-4);
 }
 
+/* phones: the arrows sit at the bottom, out of the way of the picture */
 @media (max-width: 40rem) {
   .lightbox__prev,
   .lightbox__next {
     top: auto;
     bottom: var(--space-4);
     margin-top: 0;
+  }
+}
+
+/* wider screens: the arrows are in the side margins, so the picture gets more height */
+@media (min-width: 40.01rem) {
+  .lightbox {
+    --lightbox-chrome: 9rem;
+
+    padding: var(--space-6) 5.5rem;
   }
 }

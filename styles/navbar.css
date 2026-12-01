@@ -46,6 +46,8 @@
   display: flex;
   gap: var(--space-3);
   align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   font-weight: 700;
   color: var(--color-navy);
 }
@@ -65,7 +67,7 @@
   text-transform: uppercase;
 }
 
-/* right side: theme, Hire Me, hamburger */
+/* right side: theme and hamburger */
 .nav__actions {
   display: flex;
   gap: var(--space-2);
@@ -76,8 +78,8 @@
 .nav__toggle {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   color: var(--color-navy);
   cursor: pointer;
   background: none;
@@ -90,8 +92,8 @@
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   color: var(--color-navy);
   cursor: pointer;
   background: var(--color-white);
@@ -107,28 +109,6 @@
   color: var(--color-primary-dark);
   background: var(--color-cyan-50);
   border-color: var(--color-primary);
-}
-
-/* Hire Me */
-.nav__hire {
-  display: none;
-  white-space: nowrap;
-  padding: 0.6rem 1.25rem;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--color-navy);
-  border: 1.5px solid var(--color-navy);
-  border-radius: var(--radius-md);
-  transition:
-    background-color var(--transition),
-    color var(--transition),
-    transform var(--transition);
-}
-
-.nav__hire:hover {
-  color: var(--color-white);
-  background: var(--color-navy);
-  transform: translateY(-1px);
 }
 
 /* phone menu drops down under the bar */
@@ -159,12 +139,6 @@
 .nav__link:hover,
 .nav__link[aria-current] {
   color: var(--color-primary-dark);
-}
-
-@media (min-width: 40rem) {
-  .nav__hire {
-    display: inline-block;
-  }
 }
 
 /*
@@ -217,10 +191,10 @@
 
   /* small caps links, faint pill on hover */
   .nav__link {
-    padding: 0.4rem 0.85rem;
-    font-size: var(--text-xs);
+    padding: 0.55rem 0.9rem;
+    font-size: var(--text-sm);
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     border: 1.5px solid transparent;
     border-radius: 999px;

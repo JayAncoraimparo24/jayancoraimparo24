@@ -38,7 +38,7 @@ export function createSkills() {
       'aria-label': 'View all skills',
       on: { click: (event) => openAllSkills(event.currentTarget) },
     },
-    'View',
+    'View all',
   );
 
   return createSection(

@@ -11,15 +11,14 @@ import {
 import { createSection } from '../components/section.js';
 import { createTabs } from '../components/tabs.js';
 import { icon } from '../components/icons.js';
-import { createSlider } from '../components/slider.js';
-import { openDialog } from '../components/dialog.js';
+import { openLightbox } from '../components/lightbox.js';
 import { siteUrl, thumbOf } from '../js/config.js';
 
-const PREVIEW_COUNT = 6; // small pictures on the page, View opens all
+const PREVIEW_COUNT = 6; // small pictures on the page, the +N tile opens the rest
 
-// one kind of work: a row of small pictures and a View button
-// View or any small picture opens the popup, one big picture at a time with the small row to jump around
-// Figma files (if any) are under the pictures
+// one kind of work: a short description and a row of small pictures
+// a click on a small picture opens it big in the picture viewer, and the arrows there go through all of them
+// Figma files (if any) are links under the pictures
 function createGallery(items, label, description, figma = []) {
   const pictures = items.map(({ title, src, video }) => ({ src, thumb: thumbOf(src), caption: title, video }));
   const videoCount = pictures.filter(({ video }) => video).length;
@@ -28,17 +27,14 @@ function createGallery(items, label, description, figma = []) {
   if (figma.length) parts.push(`${figma.length} Figma ${figma.length === 1 ? 'file' : 'files'}`);
   const summary = parts.join(' · ');
 
-  const open = (start, trigger) =>
-    openDialog({
-      title: label,
-      subtitle: summary,
-      trigger,
-      content: [
-        createSlider(pictures, label, { thumbs: true, start }),
-        el('p', { class: 'dialog__overview', text: description }),
-        createFigmaButtons(figma),
-      ],
-    });
+  // everything the viewer can show, in the same order as the small pictures
+  const viewerItems = pictures.map(({ src, caption, video }) => ({
+    src: siteUrl(src),
+    alt: `${label} – ${caption}`,
+    caption,
+    ...(video && { video: siteUrl(video), poster: siteUrl(src) }),
+  }));
+  const open = (start, trigger) => openLightbox(viewerItems, start, trigger);
 
   const previews = pictures.slice(0, PREVIEW_COUNT).map(({ thumb, caption }, index) =>
     el(
@@ -46,7 +42,7 @@ function createGallery(items, label, description, figma = []) {
       {
         class: 'gallery-preview__item',
         type: 'button',
-        'aria-label': `Open: ${caption}`,
+        'aria-label': `Open picture: ${caption}`,
         title: caption,
         on: { click: (event) => open(index, event.currentTarget) },
       },
@@ -54,7 +50,7 @@ function createGallery(items, label, description, figma = []) {
     ),
   );
 
-  // +7 opens the popup at the first picture not shown
+  // +7 opens the viewer at the first picture not shown
   const hidden = pictures.length - PREVIEW_COUNT;
   if (hidden > 0) {
     previews.push(
@@ -74,23 +70,10 @@ function createGallery(items, label, description, figma = []) {
   return el(
     'div',
     { class: 'gallery-preview' },
-    el(
-      'div',
-      { class: 'gallery-preview__head' },
-      el('p', { class: 'gallery-preview__count', text: summary }),
-      el(
-        'button',
-        {
-          class: 'btn btn--secondary btn--small',
-          type: 'button',
-          'aria-label': `View all: ${label}`,
-          on: { click: (event) => open(0, event.currentTarget) },
-        },
-        'View',
-      ),
-    ),
+    el('p', { class: 'gallery-preview__count', text: summary }),
     el('p', { class: 'gallery-preview__text', text: description }),
     el('div', { class: 'gallery-preview__row' }, previews),
+    createFigmaButtons(figma),
   );
 }
 

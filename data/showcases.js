@@ -3,7 +3,7 @@
 
 // ui/ux and Figma work. ratio = width / height so nothing is cropped
 // GECAR Calendar 2027 frames, exported from the Figma file
-// Figma links show as chips above the gallery. set each file to "Anyone with the link can view" or visitors can't open it
+// Figma links show as chips under the small pictures of the gallery. set each file to "Anyone with the link can view" or visitors can't open it
 export const figmaLinks = [
   {
     label: 'GECAR Calendar 2027',
@@ -19,7 +19,7 @@ export const figmaLinks = [
   },
 ];
 
-// Figma links shown as buttons above the Graphic Design gallery (print work).
+// Figma links shown under the small pictures of the Graphic Design gallery (print work).
 // To bring the Mug Wraps button back, add this entry:
 //   { label: 'View the Mug Wraps in Figma', url: 'https://www.figma.com/design/qbQdtQJVK7wWPJBZ7Qjevn/Untitled?node-id=1-1118' }
 export const graphicFigmaLinks = [
@@ -119,7 +119,7 @@ export const itSupportShowcase = [
 // Short descriptions shown with each part of the Work Gallery (on the page and in its popup).
 // They only use what the picture titles say. Change the wording here any time.
 export const showcaseDescriptions = {
-  uiux: 'Calendar designs made in Figma. The 2027 GECAR souvenir calendar is shown here, with a cover and a page for each month. The Figma files are in the popup.',
+  uiux: 'Calendar designs made in Figma. The 2027 GECAR souvenir calendar is shown here, with a cover and a page for each month. The Figma files are linked below.',
   graphic:
     'A mix of print and social media designs: posters, ads, banners, a business card, logos, booth design, covers, portraits, mug wraps for GECAR, MHIPCOR, and Genesis, and pages from the Dueling Tree user manual. The company uniform and merch design is in Figma.',
   photography: 'Photos taken by Vheejay: sunsets, a mountain view, a snail, and pendant lamps.',
