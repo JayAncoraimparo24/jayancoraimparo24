@@ -108,7 +108,7 @@
   }
 }
 
-/* job header: info on the left, View on the right */
+/* job header: info on the left, View Details on the right */
 .timeline__head {
   display: flex;
   gap: var(--space-3);
@@ -116,9 +116,29 @@
   justify-content: space-between;
 }
 
+/* the button keeps its size, so its label never wraps into two lines */
+.timeline__head .btn {
+  flex: none;
+  white-space: nowrap;
+}
+
 .timeline__summary {
   display: grid;
   gap: var(--space-1);
+  min-width: 0;
+}
+
+/* phone: the info gets the whole card width, and View Details sits under the points,
+   so nothing is squeezed or wrapped. the head wrapper steps aside (display: contents) */
+@media (max-width: 40rem) {
+  .timeline__head {
+    display: contents;
+  }
+
+  .timeline__head .btn {
+    order: 1;
+    justify-self: start;
+  }
 }
 
 .timeline__period {
