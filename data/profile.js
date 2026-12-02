@@ -35,7 +35,7 @@ export const profile = {
   // the contact form. both empty = it only prepares the message for Gmail or the email app, nothing is sent to a server.
   // fill both to send the message from the page, with Google reCAPTCHA (v3) keeping bots out. both values are public, the secret key never goes here.
   // recaptchaSiteKey: the site key from google.com/recaptcha/admin. endpoint: the web app address that checks it and emails you. steps: tools/contact-backend/README.md
-  contactForm: { recaptchaSiteKey: '', endpoint: '' },
+  contactForm: { recaptchaSiteKey: '6Lfw-DwuAAAAAHY_4OG8A4UpMLfp-kFGWfxEDq17', endpoint: 'https://script.google.com/macros/s/AKfycbxScmBY6xuuF-AxXhGONLaHqTf0FvvrtHoxJ_8nurxBzM0Uez9A8esXX7c0tShtQla3MQ/exec' },
   summary:
     'Information Technology professional with experience in IT assistance, web development, and UI/UX. Builds user-friendly websites and writes technical documentation. Has led IT team projects and works well with different teams. Communicates in both English and Filipino. Fast learner, detail-oriented, adaptable, and responsible, with a willingness to learn new technologies.',
 };
