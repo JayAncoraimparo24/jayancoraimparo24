@@ -23,7 +23,7 @@
   border: 1px solid var(--color-border);
   border-radius: 18px;
   box-shadow: 0 24px 60px rgb(0 0 0 / 35%);
-  animation: dialog-in 260ms var(--ease-out) backwards;
+  animation: dialog-in 200ms var(--ease-out) backwards;
 }
 
 @keyframes dialog-in {

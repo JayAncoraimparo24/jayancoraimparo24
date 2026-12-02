@@ -156,15 +156,15 @@
 
   /* the photo that leaves stays in place until the new one has faded in over it, so the picture never dips */
   transition:
-    opacity 0s linear 700ms,
-    visibility 0s linear 700ms;
+    opacity 0s linear 500ms,
+    visibility 0s linear 500ms;
 }
 
 .portrait__item.is-current {
   z-index: 2;
   visibility: visible;
   opacity: 1;
-  transition: opacity 700ms ease;
+  transition: opacity 500ms ease;
 }
 
 .portrait__link {

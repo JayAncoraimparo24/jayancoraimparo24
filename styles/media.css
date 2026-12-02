@@ -21,12 +21,12 @@
   height: 100%;
   object-fit: cover;
   border: 0;
-  transition: transform 600ms var(--ease-out);
+  transition: transform 300ms var(--ease-out);
 }
 
 /* the picture uncovers from the top when it scrolls in */
 .media.is-visible .media__img {
-  animation: picture-reveal 900ms var(--ease-out) backwards;
+  animation: picture-reveal 500ms var(--ease-out) backwards;
   animation-delay: var(--reveal-delay, 0ms);
 }
 

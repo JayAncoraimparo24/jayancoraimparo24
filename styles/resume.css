@@ -69,7 +69,7 @@
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transition: transform 500ms var(--ease-out);
+  transition: transform 300ms var(--ease-out);
 }
 
 .project-card:hover .project-card__cover img {

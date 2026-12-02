@@ -1,5 +1,5 @@
-const HOLD_MS = 700; // how long the finished screen stays
-const FALLBACK_MS = 3700; // only if the animations can't be read: go away this long after loading started
+const HOLD_MS = 350; // how long the finished screen stays
+const FALLBACK_MS = 3000; // only if the animations can't be read: go away this long after loading started
 
 // take the loading screen away when the page is built (end of main.js)
 // it waits for its own animations to finish, then holds a bit

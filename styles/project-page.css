@@ -20,7 +20,7 @@
 
 /* header lines come in one by one */
 .project-header > * {
-  animation: rise-in 600ms var(--ease-out) backwards;
+  animation: rise-in 400ms var(--ease-out) backwards;
 }
 
 .project-header > :nth-child(2) {

@@ -33,7 +33,7 @@ html.no-splash .splash {
 
 .splash.is-done {
   pointer-events: none;
-  animation: splash-out 600ms ease forwards;
+  animation: splash-out 400ms ease forwards;
 }
 
 .splash__mark {
@@ -47,22 +47,22 @@ html.no-splash .splash {
 .splash__stem {
   stroke-dasharray: 165;
   stroke-dashoffset: 165;
-  animation: splash-draw 550ms var(--ease-out) 80ms forwards;
+  animation: splash-draw 400ms var(--ease-out) 60ms forwards;
 }
 
 /* a leaf opens from where it meets the stem */
 .splash__leaf {
   transform: scale(0);
   transform-origin: 100px 90px;
-  animation: splash-grow 450ms var(--ease-out) forwards;
+  animation: splash-grow 320ms var(--ease-out) forwards;
 }
 
 .splash__leaf--right {
-  animation-delay: 420ms;
+  animation-delay: 300ms;
 }
 
 .splash__leaf--left {
-  animation-delay: 520ms;
+  animation-delay: 380ms;
 }
 
 .splash__vein {
@@ -71,7 +71,7 @@ html.no-splash .splash {
   stroke-width: 3;
   stroke-linecap: round;
   opacity: 0;
-  animation: splash-fade 300ms ease 850ms forwards;
+  animation: splash-fade 220ms ease 600ms forwards;
 }
 
 /* the motto is written left to right. the box is a bit bigger so the swashes don't get cut */
@@ -83,7 +83,7 @@ html.no-splash .splash {
   line-height: 1.15;
   white-space: nowrap;
   clip-path: inset(-0.3em 100% -0.4em -0.3em);
-  animation: splash-write 1900ms cubic-bezier(0.45, 0.05, 0.4, 1) 500ms forwards;
+  animation: splash-write 1200ms cubic-bezier(0.45, 0.05, 0.4, 1) 350ms forwards;
 }
 
 .splash__role {
@@ -95,7 +95,7 @@ html.no-splash .splash {
   color: var(--color-muted);
   opacity: 0;
   transform: translateY(6px);
-  animation: splash-rise 500ms var(--ease-out) 2350ms forwards;
+  animation: splash-rise 350ms var(--ease-out) 1350ms forwards;
 }
 
 @keyframes splash-draw {

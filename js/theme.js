@@ -30,7 +30,7 @@ export function applyTheme(theme) {
 }
 
 const FADE_CLASS = 'theme-fade';
-const FADE_MS = 500;
+const FADE_MS = 300;
 let fadeTimer = 0;
 
 // apply and save the choice, colors fade (theme-dark.css)

@@ -4,7 +4,7 @@ import { icon } from './icons.js';
 const OPEN_CLASS = 'is-open';
 const GALLERY_SELECTOR = '.slider, .portrait';
 const LINK_SELECTOR = 'a.media__link';
-const CLOSE_DELAY_MS = 220; // same time as the fade in lightbox.css
+const CLOSE_DELAY_MS = 160; // same time as the fade in lightbox.css
 const SWIPE_DISTANCE = 50; // px a finger must move to go to the next picture
 
 let viewer = null;

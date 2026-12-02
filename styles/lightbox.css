@@ -17,7 +17,7 @@
   overscroll-behavior: contain;
   touch-action: pan-y pinch-zoom; /* left and right swipes turn the picture */
   opacity: 0;
-  transition: opacity 220ms ease;
+  transition: opacity 160ms ease;
 }
 
 .lightbox[hidden] {
@@ -44,7 +44,7 @@
   /* the empty space around the picture belongs to the backdrop, so a click there closes the viewer */
   pointer-events: none;
   transform: scale(0.97);
-  transition: transform 260ms var(--ease-out);
+  transition: transform 200ms var(--ease-out);
 }
 
 .lightbox__figure > * {
@@ -77,7 +77,7 @@
   /* small pictures (like the calendar pages) are shown bigger, and still never stretched */
   min-width: min(100%, 48rem);
   opacity: 0;
-  transition: opacity 220ms ease;
+  transition: opacity 160ms ease;
 }
 
 .lightbox__img.is-ready {
