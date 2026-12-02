@@ -58,6 +58,12 @@ export function initLightbox() {
   );
   document.body.append(overlay);
 
+  // the picture is shown once it has loaded. a tall one (like a portrait photo) is marked, so its box is not made wider than the photo
+  const markReady = () => {
+    image.classList.toggle('is-tall', image.naturalHeight > image.naturalWidth);
+    image.classList.add('is-ready');
+  };
+
   const show = (next) => {
     index = (next + items.length) % items.length;
     const item = items[index];
@@ -73,11 +79,11 @@ export function initLightbox() {
       video.removeAttribute('src');
       video.load();
       image.hidden = false;
-      image.classList.remove('is-ready');
+      image.classList.remove('is-ready', 'is-tall');
       image.src = item.src;
       image.alt = item.alt;
       // a picture that is already loaded does not fire "load" again
-      if (image.complete && image.naturalWidth) image.classList.add('is-ready');
+      if (image.complete && image.naturalWidth) markReady();
     }
     caption.textContent = item.caption;
     counter.textContent = `${index + 1} / ${items.length}`;
@@ -125,7 +131,7 @@ export function initLightbox() {
     }
   };
 
-  image.addEventListener('load', () => image.classList.add('is-ready'));
+  image.addEventListener('load', markReady);
   image.addEventListener('error', () => image.classList.add('is-ready'));
   backdrop.addEventListener('click', () => {
     if (swiped) swiped = false;

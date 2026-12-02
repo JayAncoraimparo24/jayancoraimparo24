@@ -32,7 +32,7 @@
   position: absolute;
   inset: 0;
   cursor: zoom-out;
-  background: rgb(5 10 24 / 92%);
+  background: rgb(5 10 24 / 99%); /* almost solid, so the page behind does not show through the caption and the buttons */
 }
 
 .lightbox__figure {
@@ -82,6 +82,11 @@
 
 .lightbox__img.is-ready {
   opacity: 1;
+}
+
+/* a tall picture (a portrait photo) keeps its own shape: no wider box with empty sides, and a click beside it closes the viewer */
+.lightbox__img.is-tall {
+  min-width: 0;
 }
 
 .lightbox__caption {

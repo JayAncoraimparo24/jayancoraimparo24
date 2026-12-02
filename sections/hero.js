@@ -25,7 +25,7 @@ function createPortrait() {
   }
 
   const pictures = [
-    { src: profile.photo, alt: `Portrait of ${profile.name}`, caption: 'Portrait' },
+    { src: profile.photo, alt: `Portrait of ${profile.name} in a graduation toga`, caption: 'Portrait' },
     profile.photoBack ? { src: profile.photoBack.src, alt: profile.photoBack.alt, caption: profile.photoBack.caption } : null,
   ].filter(Boolean);
 
