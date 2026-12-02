@@ -159,6 +159,36 @@
   overflow-wrap: anywhere;
 }
 
+/* sending from the page with Google reCAPTCHA (only when contactForm in data/profile.js is filled) */
+.form .btn:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+/* trap field: off the screen for people, bots fill it */
+.field--trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form__legal {
+  font-size: var(--text-xs);
+  color: var(--color-muted-on-dark);
+}
+
+.form__legal a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* the floating reCAPTCHA badge is hidden, the notice in the form replaces it (Google allows this) */
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
 /* footer */
 .site-footer {
   padding-block: var(--space-6);

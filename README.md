@@ -38,8 +38,25 @@ Almost everything you read on the site is in `data/`.
 - `skills.js`, `experience.js`, `projects.js` – the resume-style sections
 - `showcases.js` – the work galleries (UI/UX, graphic design, photography, IT support)
 
-Put new pictures in `assets/images/` and add an entry in the matching data file with its path.
-The small copy used on the page goes in `assets/thumbs/` (same file name, 640px wide).
+Put new pictures in `assets/images/` (WebP is the lightest, JPG also works) and add an entry in the matching data file with its path.
+The small copy used on the page goes in `assets/thumbs/` (same file name but ending in `.webp`, 640px wide).
+
+## Speed
+
+`index.html` has a block between `preload:start` and `preload:end`. It lets the browser download all the script files side by side,
+instead of finding them one level at a time. After you add or remove a file in `js/`, `components/`, `sections/` or `data/`,
+make the block again:
+
+```bash
+powershell -File tools/make-preloads.ps1
+```
+
+Pictures are WebP, which is smaller than JPG or PNG. The tiles use the small copies in `assets/thumbs/`, and the full picture opens on click.
+
+## Contact form
+
+The form works without any setup: it prepares the message for Gmail or the email app. To send the message from the page, with Google
+reCAPTCHA keeping bots out, follow `tools/contact-backend/README.md` and fill in `contactForm` in `data/profile.js`.
 
 ## Resume
 

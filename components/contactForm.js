@@ -5,11 +5,42 @@ import { button } from './button.js';
 // mailto: links have a length limit, long messages are better copied
 const MAILTO_SAFE_LENGTH = 1500;
 
+// sending from the page (data/profile.js, contactForm). when the keys are empty the form works the old way:
+// it only prepares the message for Gmail or the email app and nothing is sent to a server
+const { recaptchaSiteKey = '', endpoint = '' } = profile.contactForm ?? {};
+const directSend = Boolean(recaptchaSiteKey && endpoint);
+const SEND_TIMEOUT_MS = 15000;
+const SENT_TEXT = 'Thank you! Your message was sent. I will reply to your email soon.';
+
 function field({ id, label, type = 'text', multiline = false }) {
   const input = multiline
     ? el('textarea', { id, name: id, rows: '5', required: true })
     : el('input', { id, name: id, type, required: true, ...(type === 'email' && { autocomplete: 'email' }) });
   return el('div', { class: 'field' }, el('label', { for: id, text: label }), input);
+}
+
+// a field that people never see (it sits off the screen). a bot that fills every field fills this one too
+function trapField() {
+  return el(
+    'div',
+    { class: 'field field--trap', 'aria-hidden': 'true' },
+    el('label', { for: 'website', text: 'Leave this empty' }),
+    el('input', { id: 'website', name: 'website', type: 'text', tabindex: '-1', autocomplete: 'off' }),
+  );
+}
+
+// Google asks for this text when the reCAPTCHA badge is hidden (contact.css hides it)
+function legalNotice() {
+  const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener noreferrer', text });
+  return el(
+    'p',
+    { class: 'form__legal' },
+    'This site is protected by reCAPTCHA and the Google ',
+    link('https://policies.google.com/privacy', 'Privacy Policy'),
+    ' and ',
+    link('https://policies.google.com/terms', 'Terms of Service'),
+    ' apply.',
+  );
 }
 
 // subject and text, used by every way of sending
@@ -54,18 +85,64 @@ async function copyText(text) {
   }
 }
 
+// Google reCAPTCHA v3. the script loads only when someone starts to use the form, so other visitors never download it
+let recaptchaLoading = null;
+function loadRecaptcha() {
+  if (window.grecaptcha?.execute) return Promise.resolve(window.grecaptcha);
+  if (!recaptchaLoading) {
+    recaptchaLoading = new Promise((resolve, reject) => {
+      const script = el('script', { src: `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(recaptchaSiteKey)}` });
+      script.async = true;
+      script.addEventListener('load', () => window.grecaptcha.ready(() => resolve(window.grecaptcha)));
+      script.addEventListener('error', () => {
+        recaptchaLoading = null;
+        reject(new Error('reCAPTCHA did not load'));
+      });
+      document.head.append(script);
+    });
+  }
+  return recaptchaLoading;
+}
+
+// a token from Google that says how much the visitor looks like a person. the backend checks it with the secret key
+// a request that never answers must not leave the button switched off for ever
+const withTimeout = (promise, ms) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('timed out')), ms))]);
+
+function getRecaptchaToken() {
+  return withTimeout(
+    loadRecaptcha().then((grecaptcha) => grecaptcha.execute(recaptchaSiteKey, { action: 'contact' })),
+    SEND_TIMEOUT_MS,
+  );
+}
+
+// text/plain keeps this a simple request, so the browser sends it without a preflight (Google Apps Script does not answer one)
+async function postMessage(payload) {
+  const response = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout?.(SEND_TIMEOUT_MS),
+  });
+  if (!response.ok) throw new Error(`The server answered ${response.status}`);
+  const answer = await response.json();
+  if (!answer.ok) throw new Error(answer.error || 'The message was not accepted');
+}
+
 export function createContactForm() {
   const status = el('p', { class: 'form__status', role: 'status', 'aria-live': 'polite' });
   const result = el('div', { class: 'form__result', hidden: true });
+  const sendButton = button({ label: 'Send message', type: 'submit', iconName: 'send' });
   const form = el(
     'form',
     { class: 'form', novalidate: true },
     field({ id: 'name', label: 'Your name' }),
     field({ id: 'email', label: 'Your email', type: 'email' }),
     field({ id: 'message', label: 'Message', multiline: true }),
-    button({ label: 'Send message', type: 'submit', iconName: 'send' }),
+    directSend && trapField(),
+    sendButton,
     status,
     result,
+    directSend && legalNotice(),
   );
 
   // any change makes the options out of date, so hide them
@@ -75,26 +152,20 @@ export function createContactForm() {
     status.textContent = '';
   });
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
+  // start loading reCAPTCHA when someone begins to write
+  if (directSend) form.addEventListener('focusin', () => loadRecaptcha().catch(() => {}), { once: true });
 
-    const data = Object.fromEntries(new FormData(form));
-    data.name = data.name.trim();
-    data.email = data.email.trim();
-    data.message = data.message.trim();
-    if (!data.name || !data.message) {
-      status.textContent = 'Please fill in your name and a message.';
-      return;
-    }
-
+  // the ways to send it yourself. also what the form shows when it could not send the message from the page
+  function showOptions(data, couldNotSend = false) {
     const { subject, body } = composeMessage(data);
     const mailto = buildMailto(data);
     const tooLong = mailto.length > MAILTO_SAFE_LENGTH;
 
-    status.textContent = tooLong
-      ? 'Your message is ready. It is long, so copying it and pasting it into an email is the safest way.'
-      : 'Your message is ready. Choose how to send it:';
+    status.textContent =
+      (couldNotSend ? 'Sorry, the message could not be sent from this page. ' : '') +
+      (tooLong
+        ? 'Your message is ready. It is long, so copying it and pasting it into an email is the safest way.'
+        : 'Your message is ready. Choose how to send it:');
 
     const copyStatus = el('span', { class: 'form__copied', role: 'status', 'aria-live': 'polite' });
     result.replaceChildren(
@@ -117,6 +188,46 @@ export function createContactForm() {
       el('p', { class: 'form__hint' }, `Or write directly to ${profile.email}.`),
     );
     result.hidden = false;
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const data = Object.fromEntries(new FormData(form));
+    const trap = data.website; // only a bot fills the hidden field
+    delete data.website;
+    data.name = data.name.trim();
+    data.email = data.email.trim();
+    data.message = data.message.trim();
+    if (!data.name || !data.message) {
+      status.textContent = 'Please fill in your name and a message.';
+      return;
+    }
+
+    if (!directSend) {
+      showOptions(data);
+      return;
+    }
+
+    // a bot: act as if it worked, send nothing
+    if (trap) {
+      status.textContent = SENT_TEXT;
+      return;
+    }
+
+    sendButton.disabled = true;
+    result.hidden = true;
+    status.textContent = 'Sending your message...';
+    try {
+      await postMessage({ ...data, token: await getRecaptchaToken(), page: location.href });
+      form.reset();
+      status.textContent = SENT_TEXT;
+    } catch {
+      showOptions(data, true);
+    } finally {
+      sendButton.disabled = false;
+    }
   });
 
   return form;
