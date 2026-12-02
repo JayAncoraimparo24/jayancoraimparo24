@@ -149,7 +149,7 @@ export const projects = [
     techStack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages', 'Git & GitHub'],
     designTools: [],
     features: [
-      'Sections for About, Education, Skills, Work Experience, Project Experience, Work Gallery, and Contact.',
+      'Sections for Skills, About, Education, Work Experience, Project Experience, Work Gallery, and Contact.',
       'A popup and a separate page for every project, with screenshots, tech stack, features, and contributions.',
       'Work Gallery with tabs for UI/UX Design, Graphic Design, Photography, and IT Support, with a picture viewer and a video.',
       'Resume popup with a one-page preview and a PDF download.',
@@ -175,7 +175,7 @@ export const projects = [
         video: 'assets/videos/portfolio/website-tour.mp4',
         caption: 'Website tour (screen recording)',
       },
-      { src: 'assets/images/portfolio/home.jpg', caption: 'Home page: portrait, introduction, and links', ratio: '1280 / 800' },
+      { src: 'assets/images/portfolio/home.jpg', caption: 'Home page: portrait, name, and Skills', ratio: '1280 / 800' },
       { src: 'assets/images/portfolio/experience.jpg', caption: 'Work Experience', ratio: '1280 / 800' },
       { src: 'assets/images/portfolio/projects.jpg', caption: 'Project Experience cards', ratio: '1280 / 800' },
       { src: 'assets/images/portfolio/gallery.jpg', caption: 'Work Gallery with its four tabs', ratio: '1280 / 800' },
