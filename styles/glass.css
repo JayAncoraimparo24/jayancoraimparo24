@@ -7,7 +7,7 @@
   --glass-bg-strong: rgb(255 255 255 / 76%);
   --glass-edge: rgb(255 255 255 / 85%); /* edge of the glass */
   --glass-line: rgb(14 116 144 / 14%); /* faint outer line */
-  --btn-edge: rgb(14 116 144 / 26%); /* edge of a quiet button */
+  --btn-edge: rgb(14 116 144 / 75%); /* edge of a quiet button: about 3:1 on white */
   --glass-nav: rgb(255 255 255 / 97%); /* almost solid, so text scrolling behind does not ghost through */
   --glass-shadow: 0 6px 16px rgb(14 116 144 / 9%), inset 0 1px 0 rgb(255 255 255 / 90%);
   --glass-shadow-hover: 0 12px 28px rgb(6 182 212 / 22%), inset 0 1px 0 rgb(255 255 255 / 95%);
@@ -19,7 +19,7 @@
   --glass-bg-strong: rgb(26 40 70 / 72%);
   --glass-edge: rgb(255 255 255 / 16%);
   --glass-line: rgb(255 255 255 / 8%);
-  --btn-edge: rgb(255 255 255 / 20%);
+  --btn-edge: rgb(255 255 255 / 40%);
   --glass-nav: rgb(16 27 52 / 97%);
   --glass-shadow: 0 6px 16px rgb(0 0 0 / 32%), inset 0 1px 0 rgb(255 255 255 / 12%);
   --glass-shadow-hover: 0 12px 28px rgb(6 182 212 / 20%), inset 0 1px 0 rgb(255 255 255 / 18%);
