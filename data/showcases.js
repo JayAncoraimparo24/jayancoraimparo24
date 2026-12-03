@@ -31,7 +31,7 @@ export const graphicFigmaLinks = [
 
 const calendarFrame = (name, label, ratio) => ({
   title: `GECAR Calendar 2027: ${label}`,
-  src: `assets/images/ui-ux/gecar-calendar-${name}.jpg`,
+  src: `assets/images/ui-ux/gecar-calendar-${name}.webp`,
   ratio,
 });
 
