@@ -10,7 +10,7 @@ const MAILTO_SAFE_LENGTH = 1500;
 const { recaptchaSiteKey = '', endpoint = '' } = profile.contactForm ?? {};
 const directSend = Boolean(recaptchaSiteKey && endpoint);
 const SEND_TIMEOUT_MS = 15000;
-const SENT_TEXT = 'Thank you! Your message was sent. I will reply to your email soon.';
+const SENT_TEXT = 'Message sent successfully! I will reply to your email soon.';
 
 function field({ id, label, type = 'text', multiline = false }) {
   const input = multiline
@@ -210,9 +210,10 @@ export function createContactForm() {
       return;
     }
 
-    // a bot: act as if it worked, send nothing
+    // the hidden field was filled, so most likely a bot: send nothing. never say it was sent, because a browser's
+    // auto-fill could fill it for a real person too, who then still has the ways below
     if (trap) {
-      status.textContent = SENT_TEXT;
+      showOptions(data, true);
       return;
     }
 
@@ -223,7 +224,9 @@ export function createContactForm() {
       await postMessage({ ...data, token: await getRecaptchaToken(), page: location.href });
       form.reset();
       status.textContent = SENT_TEXT;
-    } catch {
+    } catch (error) {
+      // only for the browser console: why it was not sent (captcha, busy, invalid, server, or a network problem)
+      console.warn(`Contact form: not sent (${error.message})`);
       showOptions(data, true);
     } finally {
       sendButton.disabled = false;
