@@ -193,9 +193,11 @@ export const projects = [
     type: 'Personal Project · Web App',
     role: 'UI/UX Designer & Front-End Developer',
     date: 'December 2026',
+    // the live app, shown as a "Try it live" button
+    demoUrl: 'https://jayancoraimparo24.github.io/aguinaldo-roulette/',
     overview:
-      'A festive web app for giving Christmas aguinaldo. Each inaanak (godchild) types a first name or nickname, presses SPIN, and Santa’s arm turns until it points at the gift. It is built with plain HTML, CSS, and JavaScript, with no framework, and is published online with GitHub Pages.',
-    techStack: ['HTML', 'CSS', 'JavaScript', 'Web Audio API', 'GitHub Pages'],
+      'A festive web app for giving Christmas aguinaldo. Each inaanak (godchild) types a first name or nickname, presses SPIN, and Santa’s arm turns until it points at the gift. The gift can then be saved as a picture card to keep. It is built with plain HTML, CSS, and JavaScript, with no framework, and is published online with GitHub Pages.',
+    techStack: ['HTML', 'CSS', 'JavaScript', 'Web Audio API', 'Canvas API', 'GitHub Pages'],
     designTools: [],
     features: [
       'Welcome screen with a Santa portrait and three simple steps.',
@@ -203,6 +205,8 @@ export const projects = [
       'Santa’s arm spins around the peso amounts and slows down before it stops.',
       'The gift is picked with the browser’s secure random generator.',
       'Winner card with the amount, a Christmas blessing, the date and time, and a “Show this to Ninong!” reminder.',
+      'A playful “So close!” line when Santa stops right beside the biggest amount.',
+      '“Save my card” button that downloads a picture card with the Santa portrait, the name, the gift, and the date.',
       'Spin history with the total aguinaldo, saved on the device, and a reset that needs two presses.',
       'Falling snow, confetti, Jingle Bells music, and spin and win sounds made by the browser, with a Sound On/Off button.',
       'Less movement for people who turn on reduced motion.',
@@ -222,7 +226,8 @@ export const projects = [
       },
       { src: 'assets/images/roulette/start.webp', caption: 'Start screen: type your name', ratio: '1280 / 800' },
       { src: 'assets/images/roulette/spin.webp', caption: 'Santa points at the gift', ratio: '1280 / 800' },
-      { src: 'assets/images/roulette/winner.webp', caption: 'Winner card and spin history', ratio: '1280 / 800' },
+      { src: 'assets/images/roulette/winner.webp', caption: 'Winner card with the “Save my card” button', ratio: '1280 / 800' },
+      { src: 'assets/images/roulette/card.webp', caption: 'The saved picture card', ratio: '1080 / 1350' },
     ],
   },
   // Taken out for now. To show it again, remove the "//" in front of each line below

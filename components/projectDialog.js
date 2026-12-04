@@ -1,6 +1,7 @@
 import { el } from '../js/dom.js';
 import { projectUrl } from '../js/config.js';
 import { icon } from './icons.js';
+import { demoLink } from './demoLink.js';
 import { block, listBlock, openDialog } from './dialog.js';
 import { createSlider } from './slider.js';
 import { tagList } from './tag.js';
@@ -29,6 +30,7 @@ export function openProject(project, trigger) {
       // screenshots and team photos one page at a time, keeps the popup short
       createSlider([...project.screenshots, ...(project.photos ?? [])], project.title),
       el('p', { class: 'dialog__overview', text: project.overview }),
+      demoLink(project),
       el('dl', { class: 'meta' }, facts.filter(Boolean)),
       tagBlock('Tech stack', project.techStack),
       tagBlock('Design tools', project.designTools),

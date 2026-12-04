@@ -6,6 +6,7 @@ import { createNavbar } from '../components/navbar.js';
 import { createFooter } from '../components/footer.js';
 import { icon } from '../components/icons.js';
 import { createSlider } from '../components/slider.js';
+import { demoLink } from '../components/demoLink.js';
 import { tagList } from '../components/tag.js';
 import { placeholderNote } from '../components/section.js';
 import { initReveal } from './reveal.js';
@@ -65,7 +66,7 @@ function createProjectBody(project, index) {
     'div',
     { class: 'container container--narrow project-page' },
     createHeader(project),
-    detailBlock('Overview', el('p', { text: project.overview })),
+    detailBlock('Overview', [el('p', { text: project.overview }), demoLink(project)]),
     project.highlight ? detailBlock('Project highlight', createAchievement(project.highlight)) : null,
     detailBlock('Screenshots', createSlider(project.screenshots, project.title)),
     el(

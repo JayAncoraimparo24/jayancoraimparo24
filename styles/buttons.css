@@ -61,6 +61,11 @@
   border-color: var(--color-primary);
 }
 
+/* "Try it live" on a project: only as wide as its text */
+.btn--demo {
+  justify-self: start;
+}
+
 /* small buttons (View, header links) */
 .btn--small {
   min-height: 2.75rem; /* easy to tap on a phone */
