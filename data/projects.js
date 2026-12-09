@@ -260,7 +260,6 @@ export const projects = [
       'Git & GitHub',
       'PowerShell',
       'In-browser test runner',
-      'Built with Claude Code',
     ],
     designTools: [],
     features: [
