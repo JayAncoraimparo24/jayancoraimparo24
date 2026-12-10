@@ -61,12 +61,24 @@ function createPager(index) {
   return el('nav', { class: 'pager', 'aria-label': 'Other projects' }, neighbour(-1, 'Previous', 'pager__prev'), neighbour(1, 'Next', 'pager__next'));
 }
 
+// optional extra blocks: a title with either a paragraph (text) or a list (items)
+function extraBlocks(project) {
+  return (project.sections ?? []).map((section) =>
+    detailBlock(section.title, section.items ? bulletList(section.items) : el('p', { text: section.text })),
+  );
+}
+
 function createProjectBody(project, index) {
   return el(
     'div',
     { class: 'container container--narrow project-page' },
     createHeader(project),
-    detailBlock('Overview', [el('p', { text: project.overview }), demoLink(project)]),
+    detailBlock('Overview', [
+      el('p', { text: project.overview }),
+      // a longer paragraph, only for projects that have one
+      project.details ? el('p', { text: project.details }) : null,
+      demoLink(project),
+    ]),
     project.highlight ? detailBlock('Project highlight', createAchievement(project.highlight)) : null,
     detailBlock('Screenshots', createSlider(project.screenshots, project.title)),
     el(
@@ -77,6 +89,7 @@ function createProjectBody(project, index) {
       project.designTools.length ? detailBlock('Design tools', tagList(project.designTools)) : null,
       detailBlock('Key features', bulletList(project.features)),
     ),
+    ...extraBlocks(project),
     detailBlock('My contributions', bulletList(project.contributions)),
     project.documentation?.length ? detailBlock('Project documentation', bulletList(project.documentation)) : null,
     project.photos?.length ? detailBlock('Team photos', createSlider(project.photos, project.title)) : null,

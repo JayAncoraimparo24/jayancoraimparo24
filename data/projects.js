@@ -241,40 +241,70 @@ export const projects = [
     // the live app, shown as a "Try it live" button
     demoUrl: 'https://jayancoraimparo24.github.io/janets-breakfast-house-pos/',
     overview:
-      'An offline-first point-of-sale system for a small breakfast shop, with multi-device sync, sales forecasting, and a built-in assistant. It is a full POS built from scratch with plain HTML, CSS, and JavaScript. It handles sales, payments (cash, GCash, GoTyme, other), receipts, cancellations and refunds, product and ingredient stock, recipe costing, expenses, daily closing, and reports. It works without internet and syncs between a laptop and a phone through Supabase. Admins also get a sales forecast and an offline assistant that answers shop questions. The screenshots and the demo video use sample data.',
+      'An offline-first point-of-sale system for a small breakfast shop, with two-device sync, a sales forecast, a built-in assistant and login backup, built with plain HTML, CSS and JavaScript.',
+    // a longer paragraph shown under the overview on the project page
+    details:
+      'J’s Kitchen POS is an installable web app (PWA) for a home-cooking breakfast shop. Cashiers can take orders, accept payments, print receipts and process refunds without an internet connection. Data is stored on the device in IndexedDB and synced between a laptop and a phone through Supabase. The project was developed in phases and is covered by 549 automated tests.',
     // the main tools come first, so they are the ones shown on the project card
     techStack: [
       'HTML',
       'CSS',
-      'JavaScript',
+      'Vanilla JavaScript',
       'IndexedDB',
       'Supabase',
       'Cloudflare Workers',
       'Service Worker',
       'Web App Manifest',
       'Web Crypto (PBKDF2)',
-      'Row Level Security',
       'PostgreSQL',
       'Supabase Auth',
+      'Row Level Security',
       'SQL functions',
       'Git & GitHub',
-      'PowerShell',
-      'In-browser test runner',
     ],
     designTools: [],
     features: [
-      'Offline-first PWA: installable, keeps working without a connection.',
-      'Two-device sync with conflict-safe stock merging and an outbox queue.',
-      'Role-based access (admin and cashier), hashed passwords, login lockout, and an activity log.',
-      'Backup and restore, and CSV export.',
-      'Sales forecast (linear regression) and a rule-based assistant, both read-only.',
-      '537 automated tests.',
+      'Sales: dine-in, take-out and pending orders; cash, GCash, GoTyme and other payments; receipts, cancellations and refunds',
+      'Stock: products, ingredients, recipe costing and low-stock alerts',
+      'Business: expenses, daily opening and closing, reports, a dashboard and an activity log',
+      'Accounts: admin and cashier roles, hashed passwords, login lockout and idle logout',
+      'Backup: encrypted backup and restore, CSV export, and automatic login backup to the shop cloud',
+      'Sync: the laptop and phone share sales, products and stock, even after working offline',
+    ],
+    // extra blocks on the project page, after the key features: a title with a paragraph (text) or a list (items)
+    sections: [
+      {
+        title: 'Sales forecast (linear regression)',
+        text: 'Predicts the next seven days of sales using a least-squares regression on daily net sales (paid orders minus refunds, the same figure the reports use). It forecasts only when there is enough history, and it shows a plain-language confidence level based on R². The feature is read-only and works offline.',
+      },
+      {
+        title: 'Assistant (chatbot)',
+        text: 'A rule-based assistant that works offline for the shop owner. It answers questions about sales, expenses, profit, best sellers, low stock, unpaid orders and the forecast, in English and Tagalog, including several questions in one message. Its numbers come from the same tested functions as the reports. By design, it uses no external AI service, so shop data stays on the device, there are no per-question costs, and it works without internet.',
+      },
+      {
+        title: 'Engineering highlights',
+        items: [
+          'Offline-first PWA with a service worker and a versioned IndexedDB schema',
+          'Sync with an outbox queue, idempotent pushes, cursor-based pulls, and server-side stock merging, so two devices selling at once do not overwrite each other',
+          'Security: PBKDF2 password hashing, Row Level Security, and no secret keys in the frontend',
+          'Resilience: failed sync records are retried, and a login-backup failure never stops the shop sync',
+          'Quality: a custom in-browser test runner, written test reports and documented limitations',
+        ],
+      },
+      {
+        title: 'Known limitations',
+        items: [
+          'If two devices both stay offline and act on the same order, stock can be counted twice.',
+          'GoTyme payments and PDF/CSV export have not been fully tested on real devices.',
+          'Logins reach the cloud only after a device has synced.',
+        ],
+      },
     ],
     contributions: [
       'Planned the features and designed the screens, colors, and the light and dark themes for phones, tablets, and computers.',
       'Developed the whole system with plain HTML, CSS, and JavaScript, with no framework and no build step.',
       'Built the sales, payment, refund, stock, ingredient, and cash closing features, the storage on the device, and the optional sync between devices.',
-      'Tested the app on phone, tablet, and computer sizes, and with 537 automated tests that run in the browser.',
+      'Tested the app on phone, tablet, and computer sizes, and with 549 automated tests that run in the browser.',
       'Published the live demo online and kept the code on GitHub.',
     ],
     highlight:
@@ -284,7 +314,7 @@ export const projects = [
       {
         src: 'assets/images/pos/cover.webp',
         video: 'assets/videos/pos/pos-demo.mp4',
-        caption: 'Demo: a sale from cart to refund, then history, stock, forecast, and offline mode (screen recording)',
+        caption: 'Demo: a sale from cart to refund, then history, stock, forecast, and offline mode (screen recording with sample data)',
       },
       { src: 'assets/images/pos/pos.webp', caption: 'POS: menu with search and categories, and the current order', ratio: '1280 / 800' },
       { src: 'assets/images/pos/receipt.webp', caption: 'Receipt with the order status steps, from Pending to Completed', ratio: '1280 / 800' },
