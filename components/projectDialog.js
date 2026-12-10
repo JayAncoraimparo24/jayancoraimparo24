@@ -30,12 +30,18 @@ export function openProject(project, trigger) {
       // screenshots and team photos one page at a time, keeps the popup short
       createSlider([...project.screenshots, ...(project.photos ?? [])], project.title),
       el('p', { class: 'dialog__overview', text: project.overview }),
+      // a longer paragraph, only for projects that have one
+      project.details ? el('p', { class: 'dialog__overview', text: project.details }) : null,
       demoLink(project),
       el('dl', { class: 'meta' }, facts.filter(Boolean)),
       tagBlock('Tech stack', project.techStack),
       tagBlock('Design tools', project.designTools),
       listBlock('Key contributions', project.contributions),
       listBlock('Key features', project.features),
+      // optional extra blocks, the same as on the project page
+      ...(project.sections ?? []).map((section) =>
+        section.items ? listBlock(section.title, section.items) : block(section.title, el('p', { text: section.text })),
+      ),
       listBlock('Project documentation', project.documentation),
       project.highlight ? block('Project highlight', el('p', { class: 'achievement' }, icon('award', 22), project.highlight)) : null,
       el('a', { class: 'btn btn--secondary btn--small dialog__full', href: projectUrl(project.id) }, 'Open full page', icon('external', 16)),
