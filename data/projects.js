@@ -268,13 +268,13 @@ export const projects = [
       'Role-based access (admin and cashier), hashed passwords, login lockout, and an activity log.',
       'Backup and restore, and CSV export.',
       'Sales forecast (linear regression) and a rule-based assistant, both read-only.',
-      '535 automated tests.',
+      '537 automated tests.',
     ],
     contributions: [
       'Planned the features and designed the screens, colors, and the light and dark themes for phones, tablets, and computers.',
       'Developed the whole system with plain HTML, CSS, and JavaScript, with no framework and no build step.',
       'Built the sales, payment, refund, stock, ingredient, and cash closing features, the storage on the device, and the optional sync between devices.',
-      'Tested the app on phone, tablet, and computer sizes, and with 535 automated tests that run in the browser.',
+      'Tested the app on phone, tablet, and computer sizes, and with 537 automated tests that run in the browser.',
       'Published the live demo online and kept the code on GitHub.',
     ],
     highlight:
