@@ -333,6 +333,44 @@ export const projects = [
       { src: 'assets/images/pos/phone-history.webp', caption: 'Phone view: History', ratio: '780 / 1560' },
     ],
   },
+  {
+    id: 'christmas-surprise-iyah',
+    number: '07',
+    cover: 'assets/images/iyah/cover.webp',
+    title: 'A Christmas Surprise for Iyah',
+    type: 'Personal Project · Greeting Website',
+    role: 'UI/UX Designer & Front-End Developer',
+    date: 'December 2026',
+    // the live page, shown as a "Try it live" button
+    demoUrl: 'https://jayancoraimparo24.github.io/christmas-surprise-for-iyah/',
+    overview:
+      'An interactive Christmas and New Year greeting made as a website. The visitor opens a gift, then an envelope with a letter, looks through a photo frame and little memories, and can replay the surprise. It is built with plain HTML, CSS, and JavaScript, with no backend and no build step, and is published online with GitHub Pages.',
+    techStack: ['HTML', 'CSS', 'JavaScript', 'Canvas API', 'Lucide Icons', 'Google Fonts', 'GitHub Pages'],
+    designTools: [],
+    features: [
+      'Opening screen with Christmas lights, falling snow, and a wreath.',
+      'A gift box and an envelope that open when tapped.',
+      'A photo frame with previous and next buttons, and a page of little memories.',
+      'Optional Christmas music with play and mute buttons; it never plays by itself.',
+      '“Skip animation” and “Replay Surprise” buttons.',
+      'Fits phones and computers, with less movement for people who turn on reduced motion.',
+    ],
+    contributions: [
+      'Designed the Christmas theme, the screens, and the step-by-step flow.',
+      'Built the page with plain HTML, CSS, and JavaScript, with no framework.',
+      'Published it online with GitHub Pages.',
+    ],
+    highlight: 'Works right in the browser, with nothing to install.',
+    // personal photos are blurred in these pictures, and the letter is not shown
+    screenshots: [
+      { src: 'assets/images/iyah/cover.webp', caption: 'Opening screen', ratio: '1280 / 800' },
+      { src: 'assets/images/iyah/gift.webp', caption: 'Tap the gift to open it', ratio: '1280 / 800' },
+      { src: 'assets/images/iyah/envelope.webp', caption: 'Then open the envelope', ratio: '1280 / 800' },
+      { src: 'assets/images/iyah/photos.webp', caption: 'Photo frame (photo blurred for privacy)', ratio: '1280 / 800' },
+      { src: 'assets/images/iyah/ending.webp', caption: 'Ending, with a “Replay Surprise” button', ratio: '1280 / 800' },
+      { src: 'assets/images/iyah/phone.webp', caption: 'Phone view', ratio: '780 / 1560' },
+    ],
+  },
   // Taken out for now. To show it again, remove the "//" in front of each line below
   // (the `screenshots` helper at the very bottom is part of it).
   // {
