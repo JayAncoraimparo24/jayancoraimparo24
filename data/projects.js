@@ -371,6 +371,40 @@ export const projects = [
       { src: 'assets/images/iyah/phone.webp', caption: 'Phone view', ratio: '780 / 1560' },
     ],
   },
+  {
+    id: 'christmas-party-table-cards',
+    number: '08',
+    cover: 'assets/images/table-cards/cover.webp',
+    title: 'Christmas Party Table Cards',
+    type: 'Company Event · Print Design',
+    role: 'Graphic Designer',
+    date: 'December 2026',
+    overview:
+      'Table name cards for the Christmas Party 2026 of GECAR Machine Solutions, MHIPCOR, and Genesis, with the theme “A Night of Elegance and Joy”. I designed one set for the long table and Tables 1 to 10, laid out two cards on each A4 page so they can be printed and cut.',
+    techStack: [],
+    designTools: [],
+    features: [
+      '11 card designs: the long table and Tables 1 to 10.',
+      'A navy and gold Christmas theme with a ribbon, Christmas balls, snowflakes, and gifts.',
+      'The company logos, table number, guest names, and event title on every card.',
+      'Print-ready A4 pages with two cards each and a cut line in the middle.',
+    ],
+    contributions: [
+      'Designed the theme and layout of the table cards.',
+      'Made a card for the long table and for each of Tables 1 to 10.',
+      'Prepared the A4 pages for printing and cutting.',
+    ],
+    highlight: 'One matching design for the whole set, ready to print.',
+    // guest names are blurred in these pictures for privacy
+    screenshots: [
+      { src: 'assets/images/table-cards/cover.webp', caption: 'Table cards (guest names blurred for privacy)', ratio: '1280 / 800' },
+      { src: 'assets/images/table-cards/all-cards.webp', caption: 'The whole set: long table and Tables 1 to 10', ratio: '1280 / 1336' },
+      { src: 'assets/images/table-cards/long-table.webp', caption: 'Long table card', ratio: '900 / 1272' },
+      { src: 'assets/images/table-cards/table-1.webp', caption: 'Table 1 card', ratio: '900 / 1272' },
+      { src: 'assets/images/table-cards/table-10.webp', caption: 'Table 10 card', ratio: '900 / 1272' },
+      { src: 'assets/images/table-cards/print-page.webp', caption: 'Print layout: two cards on one A4 page', ratio: '1400 / 990' },
+    ],
+  },
   // Taken out for now. To show it again, remove the "//" in front of each line below
   // (the `screenshots` helper at the very bottom is part of it).
   // {
