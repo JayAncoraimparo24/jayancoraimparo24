@@ -17,6 +17,9 @@ export const experience = [
       'Installed, configured, and maintained network infrastructure (cabling, wiring, and network devices), improving connectivity across departments.',
       'Monitored and maintained office computers, network equipment, and mobile devices, and troubleshot and repaired printers and scanners, ensuring smooth daily operations.',
       "Promoted and sold the company's tools and industrial products to international clients.",
+      'Prepared purchase orders for warehouse products using Dolibarr ERP and Excel.',
+      'Generated and printed purchase order PDFs from Dolibarr ERP.',
+      'Photographed and labeled warehouse items for inventory records.',
     ],
   },
   {
